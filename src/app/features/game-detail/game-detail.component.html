@@ -1,0 +1,11 @@
+<a routerLink="/">← Back to catalog</a>
+
+@if (game(); as g) {
+  <h1>{{ g.title }}</h1>
+  <img [src]="g.imageUrl" [alt]="g.title" width="300" />
+  <p>{{ g.description }}</p>
+  <p>{{ g.platform }} · {{ g.genre }} · {{ g.stock }} in stock</p>
+  <h2>{{ g.price | currency }}</h2>
+} @else {
+  <p>Loading...</p>
+}
