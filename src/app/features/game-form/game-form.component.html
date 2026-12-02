@@ -1,0 +1,55 @@
+<h1>{{ id ? 'Edit game' : 'Add game' }}</h1>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <label>Title
+    <input formControlName="title" />
+  </label>
+  @if (f.title.touched && f.title.hasError('required')) {
+    <small class="error">Title is required.</small>
+  }
+
+  <label>Description
+    <textarea formControlName="description" rows="3"></textarea>
+  </label>
+
+  <label>Price
+    <input type="number" step="0.01" formControlName="price" />
+  </label>
+  @if (f.price.touched && f.price.invalid) {
+    <small class="error">Price must be 0 or more.</small>
+  }
+
+  <label>Platform
+    <input formControlName="platform" placeholder="PC, PS5, Switch..." />
+  </label>
+  @if (f.platform.touched && f.platform.hasError('required')) {
+    <small class="error">Platform is required.</small>
+  }
+
+  <label>Genre
+    <input formControlName="genre" />
+  </label>
+  @if (f.genre.touched && f.genre.hasError('required')) {
+    <small class="error">Genre is required.</small>
+  }
+
+  <label>Stock
+    <input type="number" formControlName="stock" />
+  </label>
+  @if (f.stock.touched && f.stock.invalid) {
+    <small class="error">Stock must be 0 or more.</small>
+  }
+
+  <label>Image URL
+    <input formControlName="imageUrl" />
+  </label>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <div class="actions">
+    <button type="submit">Save</button>
+    <a routerLink="/admin">Cancel</a>
+  </div>
+</form>
